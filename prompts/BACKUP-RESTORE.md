@@ -23,6 +23,8 @@ Backups contain a local credential. Keep them private and restore a trusted loca
 3. Compare the marker and validate permissions and ownership without printing token values. Run the manual readiness and discovery checks.
 4. Run the Compose smoke for the automated rotation/restore cycle and clean up disposable state as authorized.
 
+For a live deployment stop every owner of the TDLib database before a protected state snapshot. The demo backup helper is fixture-specific. Follow [live recovery](../docs/ENGINEERING.md#live-operations-and-recovery).
+
 ## Acceptance criteria
 
 Trusted backup restores the synthetic marker and authenticated readiness. Both directory isolation and secret permissions are verified.

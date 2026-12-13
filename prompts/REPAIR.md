@@ -23,6 +23,8 @@ Do not reuse production logs, credentials or sessions. Keep security controls en
 3. Correct the underlying issue using existing code paths. Add a synthetic regression if existing coverage misses the defect.
 4. Repeat the original reproduction and applicable full checks in VALIDATE. For ambiguous writes or voice reservations follow the recovery guidance in the engineering guide.
 
+Diagnose authorization state, data ownership and proxy/connector discovery independently using [troubleshooting](../TROUBLESHOOTING.md).
+
 ## Acceptance criteria
 
 The original symptom is resolved in a clean reproduction, with a passing focused and applicable broader check.

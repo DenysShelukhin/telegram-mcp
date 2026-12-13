@@ -23,6 +23,8 @@ Use public terms and generated examples for assessment. Require explicit rights 
 3. Flag service security, transparency and channel requirements where applicable. Require separate approval for any live operation, data processing or paid provider.
 4. In the absence of required evidence, continue with the synthetic research profile and leave the other scenario blocked.
 
+Record exact approved chat scope and participants before attempting any real client read. Account login alone establishes no processing permission.
+
 ## Acceptance criteria
 
 The supported scope and remaining decisions are explicit, license and notices are included, and no live use is inferred from Apache-2.0.

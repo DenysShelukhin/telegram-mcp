@@ -15,3 +15,4 @@ jobs:
       - run: docker run --rm --network none --entrypoint python local-mcp:test tests/soak.py
       - run: node tests/file_card_test.cjs
       - run: sh scripts/smoke.sh
+      - run: sh scripts/live-smoke.sh

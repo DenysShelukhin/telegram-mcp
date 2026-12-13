@@ -67,7 +67,7 @@ class TdlibAdapter:
             use_message_database=True,
             use_secret_chats=False,
             device_model="telegram-mcp-core",
-            application_version="1.0.0rc3",
+            application_version="1.0.0rc4",
             system_version="container-linux",
             tdlib_verbosity=1,
         )

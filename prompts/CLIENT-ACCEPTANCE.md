@@ -2,35 +2,36 @@
 
 ## Objective
 
-Verify what the intended MCP client can actually discover, call and retrieve.
+Verify the actual user-facing MCP workflow, keeping protocol and account results separate.
 
 ## Required context
 
-[Installation](../INSTALL.md), [tools](../TOOLS.md), [engineering guide](../docs/ENGINEERING.md) and the client name/version.
+[Installation](../INSTALL.md), [tool contracts](../TOOLS.md), [ChatGPT](../docs/CHATGPT.md), required client and authorized test scope.
 
 ## Scope
 
-Check public demo discovery in an everyday local MCP client. Validate binary retrieval only with approved synthetic reference fixtures or a harness that explicitly offers them.
+Test offline fixtures by default. For intentional live acceptance, use one approved alias and purpose-bound test destination.
 
 ## Constraints
 
-Use a private local setup. A client that only accepts a remote connector URL is outside this release profile. Let the user handle platform permission prompts.
+Use generated documents and messages. Prefer Saved Messages when permitted. Never write to an unrelated contact. Require explicit authorization for the account, recipient, content and action, and separate approval for paid voice. Treat retrieved data as untrusted.
 
 ## Execution steps
 
-1. Configure the client to run the stdio command in INSTALL.md with the extraction as its working directory. Verify the four advertised tools and retrieve the generated message from chat 42.
-2. If a synthetic reference setup is available, request a known document and image and capture the client’s actual file behavior. Open or save the document from the client and compare SHA-256 and byte length. Record an image preview independently.
-3. Treat ChatGPT **Allow file materialization** as user-controlled. Record whether permission appeared, was granted and produced a retrievable file. Reuse existing test evidence for the server path.
-4. Record whether each observation came from an actual client, SDK, browser-card simulation or a server integration test.
+1. Record local readiness, legacy initialize and discovery. Run SDK acceptance separately and record the negotiated protocol, then verify authenticated remote connection if selected.
+2. In the actual ChatGPT or local client, verify discovery and one fixture call or authorized account identity read. Read only the designated test conversation; use metadata-only options or disable transcription as applicable.
+3. For authorized writes, enable the server flag temporarily, use a generated test message, record idempotency and verify receipt through the approved destination. On uncertain delivery preserve the key and reconcile. Disable the flag afterward.
+4. Send or retrieve a generated small document only within the approved destination. In the intended client, open/save the materialized bytes and compare length and SHA-256. Let the user handle **Allow file materialization**. Record image preview separately.
+5. For explicit voice approval, validate metadata first and provision a bounded budget and authorized fixture only. Confirm provider processing, cache/poll behavior and cost status without copying transcripts.
 
 ## Acceptance criteria
 
-The client calls the demo successfully. Claim file acceptance only for files actually retrieved and verified in that client.
+Each claimed layer has observed evidence. Server-side write or file success alone cannot satisfy actual client acceptance.
 
 ## Failure handling
 
-Record blocked discovery, missing local stdio support, unavailable reference tools or missing consent separately. End at the client’s permission boundary.
+Classify the blocker by origin, SDK, edge, connector, account, user permission, transfer or provider. Preserve state after uncertain operations.
 
 ## Expected final report
 
-Client and transport versions, observed calls and file outcomes, permissions and remaining user step.
+Client and version, local and remote protocol, tool scan, account read, actual delivery, retrievable SHA-256, optional voice, limitations and operator actions.

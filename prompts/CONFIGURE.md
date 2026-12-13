@@ -23,6 +23,8 @@ Keep .local and .env private. Keep tokens out of CLI output, client examples, Gi
 3. Validate both synthetic aliases and rejection of other aliases. Use [Validate](VALIDATE.md) for transport checks.
 4. When rotating a project under your control, run `python3 scripts/init.py rotate`, restart its service and repeat authentication checks before accepting the rotation.
 
+The live initializer keeps private Compose paths and sensitive material separate. Use [LIVE-SETUP](LIVE-SETUP.md) and never paste contents of credential files into a conversation.
+
 ## Acceptance criteria
 
 Local configuration initializes privately, only the intended aliases work, and HTTP requires the local token.

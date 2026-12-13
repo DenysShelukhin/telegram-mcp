@@ -23,6 +23,8 @@ Keep previous candidate artifacts and backups. Review pin and schema changes bef
 3. Test schema compatibility using generated legacy and current state. For the demo, confirm rollback in a fresh extraction or restore a trusted same-version backup.
 4. Rebuild, refresh inventory, triage advisories, and run VALIDATE and focused file or voice tests if their interfaces changed.
 
+Before a personal runtime upgrade stop the owning stdio/HTTP processes and take a protected snapshot. Test recovery and preserve the previous image and config until client acceptance passes.
+
 ## Acceptance criteria
 
 Expected pins resolve, affected compatibility tests pass, and rollback has test evidence.

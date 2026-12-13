@@ -23,6 +23,8 @@ Keep credentials unset and networking disabled. Never use a real recording or re
 3. Exercise durable job restart and expiry, account separation, budget denial and ambiguous provider outcomes. Inspect reservations in temporary state using synthetic data.
 4. Record hands-free reference behavior separately from any client confirmation or export permission.
 
+For a live workflow without separate spending authorization leave the provider key absent and the approved budget at zero. The mock-provider workflow remains useful.
+
 ## Acceptance criteria
 
 The applicable regression passes with no real provider calls, no duplicate simulated charges, and no cross-account reuse.

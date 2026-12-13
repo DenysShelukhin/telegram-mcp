@@ -23,6 +23,8 @@ Use generated documents and images, keep any host-generated download URL private
 3. Use CLIENT-ACCEPTANCE for final recipient-visible retrieval. Compare bytes after materialization or cross-connector transfer. Record changed image bytes, truncation and withheld export separately.
 4. For test-factory simulated writes, inspect recipient and operation binding and verify one dispatch for a repeated identical key.
 
+For actual client acceptance use a small generated file in an authorized test context. The tunnel’s serialized-envelope limit can be lower than the binary path’s effective range.
+
 ## Acceptance criteria
 
 Exact document bytes and expected MIME pass; image and legacy behavior are reported per tested path; client availability requires actual retrieval evidence.

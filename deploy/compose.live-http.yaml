@@ -1,0 +1,17 @@
+# Optional dedicated Linux Docker host overlay. The MCP listener stays on loopback.
+services:
+  telegram-mcp-live:
+    entrypoint: ["telegram-mcp-live-http"]
+    network_mode: host
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/ready',headers={'Authorization':'Bearer '+open('/run/secrets/http_token').read().strip()}),timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_interval: 2s
+      start_period: 12s

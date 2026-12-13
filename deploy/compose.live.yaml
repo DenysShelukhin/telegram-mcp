@@ -7,6 +7,7 @@ services:
     entrypoint: ["telegram-mcp-live"]
     user: "${MCP_LOCAL_UID:?set your UID}:${MCP_LOCAL_GID:?set your GID}"
     init: true
+    stop_grace_period: 30s
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -16,6 +17,8 @@ services:
       TELEGRAM_MCP_ENABLE_LIVE: "${TELEGRAM_MCP_ENABLE_LIVE:?set the live opt-in}"
       TELEGRAM_MCP_DEFAULT_ACCOUNT: "${TELEGRAM_MCP_DEFAULT_ACCOUNT:-personal}"
       TELEGRAM_MCP_ALLOW_WRITES: "${TELEGRAM_MCP_ALLOW_WRITES:-0}"
+      TELEGRAM_TRANSCRIPTION_BUDGET_MICRO_USD: "${TELEGRAM_TRANSCRIPTION_BUDGET_MICRO_USD:-0}"
+      TELEGRAM_TRANSCRIPTION_API_KEY_FILE: /run/secrets/telegram_transcription_api_key
       TELEGRAM_MCP_FILES: "${TELEGRAM_MCP_FILES:-0}"
     volumes:
       - type: bind

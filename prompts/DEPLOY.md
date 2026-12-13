@@ -23,6 +23,8 @@ Use a fresh project directory and a unique Compose project name. Preserve networ
 3. For stdio, give the user the command in INSTALL.md and check the four-tool catalog with an SDK or local client harness. For a requested HTTPS endpoint, document TLS termination, authentication, session handling and exposure requirements for separate review and use a local transport for this run.
 4. Tear down the dedicated stack unless the task calls for keeping it running.
 
+For a personal deployment continue with [LIVE-SETUP](LIVE-SETUP.md), [TELEGRAM-AUTH](TELEGRAM-AUTH.md) and [SECURE-TUNNEL](SECURE-TUNNEL.md). This prompt’s four-tool acceptance applies to the demo.
+
 ## Acceptance criteria
 
 Readiness passes and the selected transport yields four tools. No ports are published.

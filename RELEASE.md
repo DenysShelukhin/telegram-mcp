@@ -1,6 +1,6 @@
-# Unofficial Telegram MCP v1.0.0-rc.3
+# Unofficial Telegram MCP v1.0.0-rc.4
 
-AI-Agent-Ready Open Source Project. Start with the [Master Prompt](MASTER_PROMPT.md) or [manual setup](INSTALL.md). This candidate adds guided installation, maintenance and independent audit to the research source distribution. See the [changelog](CHANGELOG.md).
+AI-Agent-Ready Open Source Project. Start with the [Master Prompt](MASTER_PROMPT.md) or [manual setup](INSTALL.md). This candidate adds complete personal deployment guidance and an isolated live deployment smoke test. See the [changelog](CHANGELOG.md).
 
 Source-only prerelease with a default offline research profile and a separately configured TDLib runtime. Use the attached TAR with SHA256SUMS. GitHub-generated archives have different packaging. Verify the per-file MANIFEST.sha256 after extraction. It excludes itself. See [installation](INSTALL.md).
 
@@ -15,6 +15,7 @@ docker run --rm --network none --entrypoint python local-mcp:test tests/blob_lab
 docker run --rm --network none --entrypoint python local-mcp:test tests/soak.py
 node tests/file_card_test.cjs
 sh scripts/smoke.sh
+sh scripts/live-smoke.sh
 python3 scripts/inventory.py local-mcp:test > /tmp/mcp-inventory.json
 diff inventory.json /tmp/mcp-inventory.json
 python3 scripts/inventory.py inventory.json osv
@@ -31,4 +32,4 @@ Release verification uses generated data and test doubles. [Operator setup](docs
 
 ## Candidate handoff
 
-Review the exact source TAR, SHA256SUMS, per-file manifest and tagged standalone Git tree. Read [release preparation](prompts/RELEASE.md) and give the [Independent Audit Prompt](INDEPENDENT_AUDIT_PROMPT.md) to a second agent along with the artifacts. The independent audit is a separate assessment. For RC.3 it follows the owner-authorized source release.
+Review the exact source TAR, SHA256SUMS, per-file manifest and tagged standalone Git tree. Read [release preparation](prompts/RELEASE.md) and give the [Independent Audit Prompt](INDEPENDENT_AUDIT_PROMPT.md) to a second agent along with the artifacts. The independent audit is a separate assessment. For RC.4 it follows the owner-authorized source release.

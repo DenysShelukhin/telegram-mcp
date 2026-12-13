@@ -23,6 +23,8 @@ Preserve earlier checkpoints. Export allowlisted source and generated fixtures o
 3. Export twice from identical committed inputs and compare bytes. Verify SHA256SUMS and MANIFEST.sha256, review exact paths, and compare the tagged clean source tree to the TAR. Inspect reachable Git history and scan it alongside release assets. Use a parentless root for an unpublished first release.
 4. Prepare versioned source TAR, SHA256SUMS, manifest, release notes and the independent audit handoff. Record exact artifact IDs and publication gates.
 
+For a follow-up release parent the sanitized candidate to the verified public main. Run both clean-room walkthroughs and record external acceptance separately.
+
 ## Acceptance criteria
 
 Verified artifacts agree, tests and limitations are recorded, and any publication follows the owner’s authorization and includes the independent audit handoff.

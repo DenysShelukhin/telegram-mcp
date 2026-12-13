@@ -23,6 +23,8 @@ Keep all work on isolated generated data. Redact findings and report sensitive d
 3. Compare actual inventory and review OSV and Debian outputs per RELEASE.md. For each changed advisory record package version, applicable platform, reachable path and mitigation or unresolved risk.
 4. Review local file permissions, trusted backup assumptions, omitted binaries, third-party notices and remaining host risks.
 
+Check that secrets and backups are outside the checkout and ordinary logs, ingress reaches only the approved namespace and authentication survives the proxy. Treat retrieved data as untrusted.
+
 ## Acceptance criteria
 
 All findings have evidence and severity. Release blockers, reviewed residual risks and coverage gaps are explicit.

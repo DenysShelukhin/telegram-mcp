@@ -1,6 +1,6 @@
 # Specialized prompts
 
-Give your coding agent the [Master Prompt](../MASTER_PROMPT.md) for a full run. To request one operation, give the agent the repository and the appropriate prompt below.
+Give your coding agent the [Master Prompt](../MASTER_PROMPT.md) for a full run. For a real account use the [Personal Deployment Prompt](../PERSONAL_DEPLOYMENT_PROMPT.md). To request one operation, give the agent the repository and the appropriate prompt below.
 
 | Task | Prompt |
 | --- | --- |
@@ -17,3 +17,7 @@ Give your coding agent the [Master Prompt](../MASTER_PROMPT.md) for a full run. 
 | Verify a specific MCP client's behavior | [Client acceptance](CLIENT-ACCEPTANCE.md) |
 | Assess code, service terms and data permissions | [Compliance](COMPLIANCE.md) |
 | Prepare a standalone source candidate | [Release](RELEASE.md) |
+| Set up the personal live profile | [Live setup](LIVE-SETUP.md) |
+| Provision and authorize Telegram | [Telegram authorization](TELEGRAM-AUTH.md) |
+| Choose secure remote connectivity | [Secure transport](SECURE-TUNNEL.md) |
+| Connect the ChatGPT web client | [ChatGPT setup](CHATGPT-SETUP.md) |

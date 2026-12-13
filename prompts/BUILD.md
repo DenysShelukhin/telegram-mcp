@@ -22,6 +22,8 @@ Keep base digests, Debian package pins and hashed build wheels. Build-time packa
 2. Run `uv lock --check` with the Dockerfile’s uv version. Build using `docker build --target test -t local-mcp:test .` and `docker build --target runtime -t local-mcp:runtime .`.
 3. Confirm the offline pytest layer and capture whether layers were cached. Compare a generated inventory as described in [release verification](../RELEASE.md).
 
+For the personal workflow, record whether the agent can actually reach the user’s Linux host and Docker daemon before requesting access.
+
 ## Acceptance criteria
 
 Both targets build from pinned inputs, pytest succeeds and inventory matches or the change is reviewed.

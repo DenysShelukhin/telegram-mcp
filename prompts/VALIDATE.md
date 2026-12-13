@@ -23,6 +23,8 @@ Use only fixture data. Run integration containers with networking disabled and C
 3. In a fresh directory run the Compose smoke for readiness, HTTP authentication, four-tool discovery, fixture call, rotation and recovery. Run the manual sequence separately when validating the installation docs.
 4. Inspect fixture stdio discovery through its regression or a local SDK client, and run the offline live-launcher discovery and auth regressions. Check the exact names in TOOLS.md, fixture chat 42 and rejection of unknown chat IDs or aliases.
 
+Run `sh scripts/live-smoke.sh` in the clean source tree and record live configuration, authorization flag availability, opt-in refusal and same-namespace HTTP discovery without live operations.
+
 ## Acceptance criteria
 
 Applicable tests pass and each claim has separate evidence for demo, reference, or actual client.

@@ -9,7 +9,7 @@ Verify the release checksum through an independent channel, then run in the dire
 ```sh
 sha256sum -c SHA256SUMS
 mkdir -m 700 mcp-source
-tar -xf telegram-mcp-1.0.0-rc.3-source.tar -C mcp-source
+tar -xf telegram-mcp-1.0.0-rc.4-source.tar -C mcp-source
 cd mcp-source
 sha256sum -c MANIFEST.sha256
 sh scripts/smoke.sh
@@ -39,3 +39,7 @@ docker compose run --rm -T --entrypoint telegram-mcp telegram-mcp-http
 List the tools and request telegram_get_messages with chat_id set to the string 42. No Telegram authorization is supported. Do not add credentials, connect a real session, expose the service publicly or provide real chat data for testing. See [Responsible use](RESPONSIBLE_USE.md).
 
 For clients that configure a command and arguments separately, use executable `docker` and arguments `compose`, `-p`, your project name (for example `tgmcp-evaluation`), `run`, `--rm`, `-T`, `--entrypoint`, `telegram-mcp`, `telegram-mcp-http`. Set the working directory to the absolute path of the extraction. For host-side accessibility, use stdio. The authenticated loopback HTTP endpoint lives inside the container.
+
+## Your own Telegram account
+
+Follow [live operation](docs/LIVE-OPERATION.md), [Telegram authorization](docs/TELEGRAM-AUTH.md), [secure transport](docs/SECURE-TRANSPORT.md) and, for an eligible workspace, [ChatGPT setup](docs/CHATGPT.md). Use `sh scripts/live-smoke.sh` to exercise the live launchers and HTTP contract without real credentials or external traffic.

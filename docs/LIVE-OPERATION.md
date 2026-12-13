@@ -1,45 +1,45 @@
-# Operator-configured Telegram profile
+# Personal Telegram deployment
 
-The full TDLib adapter and MCP tool implementation are available through the explicit live entry points. The default setup in [INSTALL.md](../INSTALL.md) uses generated data. Confirm your own authorization and the current service and data terms in [Responsible use](../RESPONSIBLE_USE.md) before connecting any account. The project is independent of Telegram and OpenAI. You are responsible for the configuration, infrastructure, access controls and effects of operating it.
+Use a dedicated Linux amd64 server, VM, VPS, existing Docker host or local Linux workstation with Docker Engine, BuildKit, Compose 2.20.2+, Python 3.12 and a regular user authorized to use Docker. Build requires registry/package access. Live use requires reachability to Telegram and authorization for the exact use and data. See [Responsible use](../RESPONSIBLE_USE.md). Select [offline evaluation](../INSTALL.md) whenever live prerequisites are missing. Use [the agent entry point](../PERSONAL_DEPLOYMENT_PROMPT.md) for assisted setup.
 
-## Configuration example
+## Prepare a private installation
 
-Use a Linux amd64 host, rootless or appropriately restricted Docker access, and an account you are authorized to operate. Follow the published [Telegram API registration instructions](https://core.telegram.org/api/obtaining_api_id) and [TDLib documentation](https://core.telegram.org/tdlib) for your own application. Store the application ID, hash, phone and independently generated database encryption key in mode-600 files under a private directory you own. The example reads files named `telegram_personal_api_id`, `telegram_personal_api_hash`, `telegram_personal_phone` and `telegram_personal_db_key` for `personal`. The `test` alias uses corresponding `telegram_test_*` names and has a Saved Messages write restriction. Keep per-alias session state distinct, including between different deployments.
-
-After confirming the scope, point these variables at new private mode-700 directories. Run from the source root with the same private environment throughout.
+Verify the release and build its test target according to [installation](../INSTALL.md) and [release verification](../RELEASE.md). Work from the verified source root. Use a private directory outside that checkout. Supply an existing, user-owned parent directory. Use a unique Compose project name per installation.
 
 ```sh
-export MCP_LOCAL_UID="$(id -u)" MCP_LOCAL_GID="$(id -g)"
-export MCP_LIVE_STATE_DIR=/path/to/private/state
-export MCP_LIVE_SECRETS_DIR=/path/to/private/secrets
-export TELEGRAM_MCP_ENABLE_LIVE=1
-docker compose -p tgmcp-live -f deploy/compose.live.yaml config -q
-docker compose -p tgmcp-live -f deploy/compose.live.yaml build
+LIVE_ROOT="$HOME/telegram-mcp-live"
+python3 scripts/init.py live "$LIVE_ROOT" personal
+
+live() {
+  docker compose --env-file "$LIVE_ROOT/compose.env" -p tgmcp-live -f deploy/compose.live.yaml "$@"
+}
+live config -q
+live build
 ```
 
-The following command is interactive and connects to Telegram. The account operator handles the authorization flow. Protect the resulting TDLib database and its encryption key.
+This creates owner-only directories and config, a TDLib database key for the selected alias, and a separate HTTP token. Existing keys are kept. `compose.env` contains the host UID/GID, bind paths and flags. Keep it private. Compose gives exported shell variables precedence over env-file values. Review unintended overrides before deploying. The Docker process uses that UID/GID, gets a read-only application filesystem and secrets mount, and writes only to its owned session state and temporary space.
+
+Follow [Telegram authorization](TELEGRAM-AUTH.md) for your own credentials and login. The folder mounted at `/var/lib/telegram-mcp` stores TDLib and application state. Persistence requires the same bind paths, alias and key on every restart. A second process using the same state may lock the database. Choose either the stdio owner or the HTTP owner for a session. Stop it before running another online TDLib command. Use a separate state root for another installation. Both configured aliases can become callable if both sets of secrets are present; provision only the required alias. MCP tool defaults use `personal`; supply `account: "test"` explicitly for that alias.
+
+## Start read-only and verify
+
+In your private editor set `TELEGRAM_MCP_ENABLE_LIVE=1` after the scope is approved. Leave writes, file exchange and the transcription budget disabled initially. Use `live config -q` after configuration changes. The [authorization guide](TELEGRAM-AUTH.md) verifies account readiness before the runtime takes ownership of its database.
+
+For a local stdio client, configure the executable `docker`, with the source root as its working directory and the following arguments. Substitute your private env file path.
 
 ```sh
-docker compose -p tgmcp-live -f deploy/compose.live.yaml run --rm \
-  --entrypoint telegram-core telegram-mcp-live auth --account personal
+docker compose --env-file "$LIVE_ROOT/compose.env" -p tgmcp-live \
+  -f deploy/compose.live.yaml run --rm -T telegram-mcp-live
 ```
 
-The local MCP client launches the following command with the same environment and a working directory set to the source root.
+Let the MCP client own stdin/stdout. It can discover the operator catalog even if login has not succeeded. Use [client acceptance](../prompts/CLIENT-ACCEPTANCE.md) to exercise one explicitly authorized, minimal read. For remote use follow [secure transport](SECURE-TRANSPORT.md) and [ChatGPT setup](CHATGPT.md). HTTP process health, MCP discovery and actual account readiness are three separate checks.
 
-```sh
-docker compose -p tgmcp-live -f deploy/compose.live.yaml run --rm -T telegram-mcp-live
-```
+## Optional capabilities and handover
 
-Do not run multiple TDLib clients against the same database. Review discovery and select a read-only, expressly permitted initial call. Use the [tool contracts](../TOOLS.md) and record the actual client behavior. `TELEGRAM_MCP_ALLOW_WRITES=1` opts into server-side write capability. Every write still requires authorized recipient, content and intent. Enable file tools deliberately with `TELEGRAM_MCP_FILES=1`. The voice provider uses a separate key and budget. The provided Compose example leaves it unconfigured. See [voice guidance](../prompts/VOICE.md) for offline verification.
+- `TELEGRAM_MCP_FILES=1` adds the file tools. Verify actual receipt using generated documents and [file exchange](../prompts/FILE-EXCHANGE.md).
+- `TELEGRAM_MCP_ALLOW_WRITES=1` permits policy-allowed writes. Keep it off unless the user grants a specific scope. The test alias is restricted to its Saved Messages. The personal alias is technically broader. Use a single authorized test destination, preserve the operation key on uncertain delivery and disable writes afterward. Write schemas may be discoverable with writes disabled; policy is enforced at execution.
+- Leave the provider key absent and `TELEGRAM_TRANSCRIPTION_BUDGET_MICRO_USD=0` unless separately authorized. If enabled, provision the key as `telegram_transcription_api_key` through the same mode-600 file procedure and use a reviewed budget within the runtime cap. Start with [voice acceptance](../prompts/VOICE.md) and use metadata-only reads with `transcribe_voice=false` when applicable.
+- Recreate the applicable container after env-file changes and refresh client discovery if the catalog changed. Close the stdio client before reopening it to avoid concurrent TDLib ownership. Keep the same private state for restart.
+- Hand over the pinned version, host type, profile, alias labels, private storage locations, startup/restart commands and verified acceptance layers. Omit credentials, real identifiers and content. See [backup and recovery](../prompts/BACKUP-RESTORE.md) for the synthetic exercise and [engineering operations](ENGINEERING.md) for live state.
 
-## HTTP and infrastructure
-
-`telegram-mcp-live-http` binds to loopback on port 8000 with DNS-rebinding protection and requires a private 64-character lowercase hexadecimal token at `/run/secrets/http_token`. It uses the same live opt-in, account and policy configuration as stdio. Generate the token locally, for example with `openssl rand -hex 32`, and write it to a protected file without printing it. The authenticated `/ready` route checks process availability. Account readiness requires separate authorized verification. The example Compose service publishes no ports. Run a local client with stdio or design a trusted ingress that can access the service's loopback namespace.
-
-A private Docker runtime, a loopback MCP origin and a separately managed HTTPS/authentication edge are deployment patterns used for this architecture. If using [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) or another secure tunnel, install it from its official source and configure your own identity, token handling, access policy, origin verification and MCP session routing. Treat public ingress and browser-client integration as separate deployments requiring validation. Keep the origin local and preserve Bearer checks and DNS-rebinding protection. Use the [OpenAI API documentation](https://developers.openai.com/api/docs/) if an authorized deployment needs a provider. Set a reviewed cost ceiling before any provider calls.
-
-## Release evidence
-
-RC.3 verifies the live launchers with generated state, offline discovery and mocked accounts and providers. The release acceptance does not log into Telegram, send messages or spend money. Review [SECURITY.md](../SECURITY.md) for dependency exposure and [backup guidance](../prompts/BACKUP-RESTORE.md) for the synthetic recovery exercise. Production backup and retention policies are the operator's responsibility.
-
-The opt-in `telegram-mcp-acceptance` and `telegram-mcp-http-acceptance` developer commands perform actual writes to the configured `test` account’s Saved Messages. Use them only in a separately authorized live acceptance. The HTTP helper targets the authenticated loopback server in its network namespace. The default release suite uses offline mocks.
+The optional direct live acceptance developer commands may perform real self-writes. They are outside the release regression. Use the scoped [client acceptance checklist](../prompts/CLIENT-ACCEPTANCE.md) first.
