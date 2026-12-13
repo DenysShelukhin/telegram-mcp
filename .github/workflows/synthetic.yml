@@ -1,0 +1,17 @@
+name: Synthetic regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: docker build --target test -t local-mcp:test .
+      - run: docker run --rm --network none --entrypoint python local-mcp:test tests/blob_lab.py
+      - run: docker run --rm --network none --entrypoint python local-mcp:test tests/soak.py
+      - run: node tests/file_card_test.cjs
+      - run: sh scripts/smoke.sh

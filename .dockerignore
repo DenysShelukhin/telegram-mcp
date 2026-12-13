@@ -1,0 +1,16 @@
+**
+!pyproject.toml
+!uv.lock
+!build.lock
+!README.md
+!LICENSE
+!src/
+!src/**/*.py
+!src/telegram_mcp/file_card.html
+!tests/
+!tests/*.py
+!tests/synthetic_pdf_spec.json
+!tests/fixtures/
+!tests/fixtures/sample.*
+!tests/fixtures/manifest.json
+**/__pycache__

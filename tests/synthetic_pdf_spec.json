@@ -1,0 +1,11 @@
+{
+  "header": "%PDF-1.4\n",
+  "objects": [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Length 120 >>\nstream\nBT /F1 14 Tf 72 740 Td (Telegram MCP synthetic transport probe) Tj 0 -24 Td (No personal data. No Telegram send.) Tj ET\nendstream"
+  ],
+  "trailer": "xref\n0 6\n0000000000 65535 f \n{offset_0} 00000 n \n{offset_1} 00000 n \n{offset_2} 00000 n \n{offset_3} 00000 n \n{offset_4} 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+}

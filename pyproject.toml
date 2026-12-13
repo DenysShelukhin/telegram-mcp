@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-mcp-core"
+version = "1.0.0rc3"
+description = "Policy-gated Telegram MCP with an offline synthetic profile"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+  "mcp==2.3.0",
+  "python-telegram==2.0.0",
+  "qrcode==8.2",
+]
+
+[project.scripts]
+telegram-core = "telegram_core.cli:main"
+telegram-mcp = "telegram_mcp.server:main"
+telegram-mcp-http = "telegram_mcp.http_server:main"
+telegram-mcp-live = "telegram_mcp.server:live_main"
+telegram-mcp-live-http = "telegram_mcp.http_server:live_main"
+telegram-mcp-acceptance = "telegram_mcp.acceptance:main"
+telegram-mcp-http-acceptance = "telegram_mcp.http_acceptance:main"
+
+[dependency-groups]
+dev = [
+  "pytest==9.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/telegram_core", "src/telegram_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

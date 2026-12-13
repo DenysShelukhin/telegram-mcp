@@ -1,0 +1,67 @@
+{
+  "sample.csv": {
+    "size_bytes": 15,
+    "mime_type": "text/csv",
+    "sha256": "37bb247cd500ac8dc86174a79d7a06d3a9d4f17699a41e7359b3f14d7f6b3ebf"
+  },
+  "sample.docx": {
+    "size_bytes": 34980,
+    "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "sha256": "26df583c72c305b41ff2f679cb73224f44479cccb711ac70848ff27135731aad"
+  },
+  "sample.gif": {
+    "size_bytes": 576,
+    "mime_type": "image/gif",
+    "sha256": "a8a92a5758dfe04500966889f851dc08cafc70d91deab25d94ecc13f488095f7"
+  },
+  "sample.jpg": {
+    "size_bytes": 1520,
+    "mime_type": "image/jpeg",
+    "sha256": "6cebbce4361db8b456c74d1169e7430cfe1983f1c097df1904709d9473f80437"
+  },
+  "sample.json": {
+    "size_bytes": 13,
+    "mime_type": "application/json",
+    "sha256": "70af236d4e7bb1e9e024f626c767cfc7ca99ef02c4787a0833a3f533536187b0"
+  },
+  "sample.mp4": {
+    "size_bytes": 2275,
+    "mime_type": "video/mp4",
+    "sha256": "711e8d7895626d5f0049cbf19f917c35093884d69129ab93aa7b5ddbceb87c17"
+  },
+  "sample.ogg": {
+    "size_bytes": 9513,
+    "mime_type": "audio/ogg",
+    "sha256": "c26bc6c15fab3ce844d7868c29a6ccfa114f88b9659854ed3bc2229d12838505"
+  },
+  "sample.pdf": {
+    "size_bytes": 1352,
+    "mime_type": "application/pdf",
+    "sha256": "94a21df0339fb75d75db17bf96760bfe2e26ef3196a2eea11fb1c6162de769ff"
+  },
+  "sample.png": {
+    "size_bytes": 524,
+    "mime_type": "image/png",
+    "sha256": "497f114c1f92fc85d21d59aa74c02feda2013cbb61d5841e0a5f9a9d06f18637"
+  },
+  "sample.txt": {
+    "size_bytes": 18,
+    "mime_type": "text/plain",
+    "sha256": "eca36f67fcab7a22c3acb37a2dbb216f70b7210a69e3c099d3dd9a9ed1ee6800"
+  },
+  "sample.webp": {
+    "size_bytes": 1448,
+    "mime_type": "image/webp",
+    "sha256": "6b53a4a2bff3007a61b130bf19a2d1deb0b5cd49f422ccdd8b1574558483b9ee"
+  },
+  "sample.xlsx": {
+    "size_bytes": 4874,
+    "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "sha256": "93d8e41f28040049199d56da0403100d61cb98ab84c18819de9b53fd8a5bffef"
+  },
+  "sample.zip": {
+    "size_bytes": 132,
+    "mime_type": "application/zip",
+    "sha256": "e34efc0706a2b02b020048627e8bd02acc77d4e57f96795426b951a7e1fb5d78"
+  }
+}

@@ -1,0 +1,7 @@
+# Architecture
+
+The default stdio and HTTP launchers expose the four read-only methods in src/telegram_mcp/research.py. They construct transport-independent models from constants. Only the string 42 selects a chat. The two allowed aliases identify generated records. There is no list of real chats to filter and no resolution by name, global lookup, message forwarding, provider, external download or channel input. AccountManager requires an explicit live opt-in before opening a real TDLib adapter. The separate operator launchers expose the full implementation under that same gate. See [live operation](docs/LIVE-OPERATION.md). Python imports execute project code.
+
+The separate create_server factory in server.py backs the operator launchers and is used by the regression suite with test doubles. Its reference design checks capabilities per alias, scopes write keys and file leases, and uses SQLite for idempotency and voice jobs. The suite covers direct resources, images, optional card simulation, bounded storage, job recovery and redaction. Never expose a test factory or inject a real account into these tests.
+
+Any future live design needs a centralized source policy covering discovery, history, global search, voice, forwarded origins, attachments, cached handles, replies, exports and direct IDs before disclosure. In TDLib a supergroup type alone does not distinguish a broadcast channel. Unknown types and unresolved origins must fail closed. A client-side display filter cannot enforce this boundary.

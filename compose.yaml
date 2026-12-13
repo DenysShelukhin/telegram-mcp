@@ -1,0 +1,30 @@
+services:
+  telegram-mcp-http:
+    build:
+      context: .
+      target: runtime
+    user: "${LOCAL_UID:?run scripts/init.py}:${LOCAL_GID:?run scripts/init.py}"
+    entrypoint: ["telegram-mcp-http"]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,mode=1777,size=192m"]
+    volumes:
+      - ./.local/secrets:/run/secrets:ro
+      - ./.local/state:/var/lib/telegram-mcp
+    network_mode: none
+    environment:
+      HOME: /tmp
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/ready',headers={'Authorization':'Bearer '+open('/run/secrets/http_token').read().strip()}),timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_interval: 2s
+      start_period: 12s
+    stop_grace_period: 30s

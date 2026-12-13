@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Файл Telegram</title>
+<style>body{font:15px system-ui;margin:16px;color:light-dark(#182126,#eee);color-scheme:light dark}button,a{padding:9px 14px}p{overflow-wrap:anywhere}button{cursor:pointer}button:disabled{cursor:wait}</style>
+<p><small>Telegram Files · v6</small></p>
+<p id="name">Файл</p><p id="status" role="status">Ожидание данных инструмента…</p>
+<button id="export" disabled>Открыть файл в ChatGPT</button> <a id="download" hidden>Скачать файл</a>
+<script>
+"use strict";
+// No network fetches, external assets, analytics, raw error or URL logging.
+let artifact, busy=false, started=false;
+let nextId=1, bridgeReady=false;
+const requests=new Map();
+function request(method,params){
+ const id=nextId++;
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{requests.delete(id);reject(new Error("bridge_timeout"));},60000);
+  requests.set(id,{resolve,reject,timer});
+  window.parent.postMessage({jsonrpc:"2.0",id,method,params},"*");
+ });
+}
+function notify(method,params){window.parent.postMessage({jsonrpc:"2.0",method,params},"*");}
+function callTool(name,args){
+ // Prefer the host-native helper when present. Advertising serverTools does
+ // not establish that this host answers raw iframe tools/call requests.
+ if(typeof window.openai?.callTool==="function")return window.openai.callTool(name,args);
+ return request("tools/call",{name,arguments:args});
+}
+function failureCode(result){
+ // SDK error text may contain inputs; display only explicitly known codes.
+ const texts=(result?.content??[]).filter(item=>item.type==="text").map(item=>item.text??"").join(" ");
+ const code=texts.match(/\b(native_file_download_rejected_or_failed|native_file_object_required|native_export_integrity_mismatch|file_handle_missing_or_expired|file_operation_failed)\b/)?.[0];
+ const reason=texts.match(/reason=(probe_url_rejected|probe_dns_failed|probe_private_address_rejected|probe_download_timeout|probe_redirect_rejected|probe_download_http_error|probe_content_encoding_rejected|probe_size_mismatch|probe_download_failed|probe_dns_busy)\b/)?.[1];
+ return [code,reason].filter(Boolean).join(" / ")||"verification_failed";
+}
+function uploadFailure(error){
+ // Fixed categories only: raw SDK messages may contain URLs, tokens or filenames.
+ const names=new Set(["Error","TypeError","NotSupportedError","NotAllowedError","SecurityError",
+  "AbortError","QuotaExceededError","NetworkError","InvalidStateError"]);
+ const name=names.has(error?.name)?error.name:"other";
+ const status=[400,401,403,413,415,429,500,502,503].includes(error?.status)?error.status:"unknown";
+ const message=typeof error?.message==="string"?error.message:"";
+ let category="unknown";
+ if(/unsupported.*(?:type|format|mime)|(?:type|format|mime).*(?:unsupported|not supported)/i.test(message))category="reported_unsupported_type";
+ else if(/quota|too large|size limit|rate limit/i.test(message))category="reported_limit";
+ else if(/unauthorized|forbidden|permission/i.test(message))category="reported_permission";
+ else if(/network|failed to fetch/i.test(message))category="reported_network";
+ return "client_upload_failed/name="+name+"/status="+status+"/category="+category;
+}
+const status=document.getElementById("status"), button=document.getElementById("export");
+function load(){
+ const o=window.openai;
+ artifact=o?.toolOutput??artifact;
+ if(!artifact?.file_handle||started)return;
+ document.getElementById("name").textContent=artifact.file_name+" · "+artifact.size_bytes+" байт · SHA-256 "+artifact.sha256;
+ const missing=["uploadFile","getFileDownloadUrl"].filter(name=>typeof o?.[name]!=="function");
+ if(!bridgeReady&&typeof o?.callTool!=="function")missing.push("tools/call");
+ if(missing.length){status.textContent="Клиент не предоставляет "+missing.join(", ")+". Экспорт файла в ChatGPT недоступен.";return;}
+ status.textContent="Байты подготовлены. Нажмите кнопку для переноса в файловое хранилище ChatGPT.";
+ button.disabled=busy;
+}
+window.addEventListener("openai:set_globals",load);load();
+window.addEventListener("message",event=>{
+ if(event.source!==window.parent)return;
+ const message=event.data;
+ if(!message||message.jsonrpc!=="2.0")return;
+ const pending=requests.get(message.id);
+ if(pending){
+  clearTimeout(pending.timer);requests.delete(message.id);
+  message.error?pending.reject(new Error("bridge_error")):pending.resolve(message.result);
+ }else if(message.method==="ui/notifications/tool-result"){
+  if(message.params?.structuredContent?.file_handle){artifact=message.params.structuredContent;load();}
+ }else if(message.method==="ui/resource-teardown"){
+  artifact=undefined;button.disabled=true;
+  for(const p of requests.values()){clearTimeout(p.timer);p.reject(new Error("bridge_closed"));}
+  requests.clear();window.parent.postMessage({jsonrpc:"2.0",id:message.id,result:{}},"*");
+ }
+});
+if(window.parent&&window.parent!==window){
+ request("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"telegram-files",version:"1.0.0"},
+  appCapabilities:{availableDisplayModes:["inline"]}}).then(result=>{
+   bridgeReady=!!result?.hostCapabilities?.serverTools;
+   notify("ui/notifications/initialized");load();
+ }).catch(()=>{if(!started&&!window.openai?.callTool)status.textContent="Клиент не завершил ui/initialize: мост MCP Apps недоступен.";});
+}
+button.onclick=async()=>{
+ if(busy||!artifact)return;
+ busy=true;started=true;button.disabled=true;
+ let phase, phaseCode;
+ function step(value,code=value){phase=value;phaseCode=code;status.textContent="Выполняется: "+phase+"…";}
+ function bounded(promise){
+  let timer;
+  return Promise.race([promise,new Promise((_,reject)=>{
+   timer=setTimeout(()=>reject(new Error("step_timeout")),60000);
+  })]).finally(()=>clearTimeout(timer));
+ }
+ step("получение скрытых байтов через callTool");
+ try{
+  const args={file_handle:artifact.file_handle,account:artifact.account};
+  const parts=[];
+  for(let offset=0;offset<artifact.size_bytes;offset+=256*1024){
+   const result=await bounded(callTool("telegram_file_bytes",{...args,offset}));
+   const chunk=result?._meta?.fileChunk;
+   if(result?.isError||!chunk||chunk.offset!==offset||chunk.sha256!==artifact.sha256)throw new Error("chunk_invalid");
+   parts.push(Uint8Array.from(atob(chunk.base64),c=>c.charCodeAt(0)));
+  }
+  const file=new File(parts,artifact.file_name,{type:artifact.mime_type});
+  step("проверка размера и SHA-256 в карточке");
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer())),b=>b.toString(16).padStart(2,"0")).join("");
+  if(hash!==artifact.sha256||file.size!==artifact.size_bytes)throw new Error("hash_mismatch");
+  status.textContent="Целостность проверена. Передаю файл в ChatGPT…";
+  step("загрузка подготовленного File через uploadFile","uploadFile");
+  const {fileId}=await bounded(window.openai.uploadFile(file));
+  step("получение ссылки через getFileDownloadUrl");
+  const {downloadUrl}=await bounded(window.openai.getFileDownloadUrl({fileId}));
+  const reference={file_id:fileId,download_url:downloadUrl,file_name:artifact.file_name,mime_type:artifact.mime_type};
+  step("проверка исходных байтов через telegram_publish_file");
+  const published=await bounded(callTool("telegram_publish_file",{...args,file:reference}));
+  if(published?.isError||published?.structuredContent?.status!=="native_export_verified")throw new Error(failureCode(published));
+  const link=document.getElementById("download");link.href=downloadUrl;link.download=artifact.file_name;link.hidden=false;
+  status.textContent="Файл перенесён, SHA-256 совпадает. Скачайте его и запросите чтение в ChatGPT для проверки доступа.";
+  phase="запрос чтения файла через sendFollowUpMessage";
+  if(window.openai.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:
+   "Файл экспортирован. Вызови telegram_get_exported_file с file_handle="+artifact.file_handle+" и account="+artifact.account+
+   ", затем прочитай файл штатными инструментами ChatGPT и предоставь скачивание. Не считай метаданные доказательством доступности байтов."});
+ }catch(error){
+  const known=/^(?:native_file_download_rejected_or_failed(?: \/ probe_[a-z_]+)?|native_file_object_required|native_export_integrity_mismatch|file_handle_missing_or_expired|file_operation_failed|verification_failed|step_timeout|bridge_timeout|bridge_error|bridge_closed|chunk_invalid|hash_mismatch)$/;
+  const code=known.test(error?.message??"")?error.message:(phaseCode==="uploadFile"?uploadFailure(error):"client_operation_failed");
+  status.textContent="Экспорт не завершён [v6]; шаг: "+phase+"; код: "+code+". Чтение байтов в ChatGPT не подтверждено.";
+ }
+ finally{busy=false;button.disabled=false;}
+};
+</script></html>

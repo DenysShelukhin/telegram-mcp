@@ -1,0 +1,14 @@
+# Responsible use
+
+The default research profile supports generated fixtures, local protocol development, code review and isolated tests. The optional operator profile requires your own eligible service access and a review of your intended use. [Apache-2.0](LICENSE) governs original code and documentation. The following guidance addresses separate service, content and privacy obligations. It adds no field-of-use restriction to that license.
+
+## Before considering any live integration
+
+1. Check the current [Telegram API Terms](https://core.telegram.org/api/terms) and [Content Licensing Terms](https://telegram.org/tos/content-licensing). Obtain your own application credentials if eligible. Respect security, attribution, naming and sponsored-message obligations. Never act without the account owner's knowledge and authorization.
+2. Treat real messages, metadata, media, transcripts, forwarded content and exports as outside this evaluation. A private account, Saved Messages, a public channel, a test data center or local inference does not by itself confer rights. Confirm rights from content owners and applicable privacy requirements independently.
+3. The AI provisions extend beyond training to validation, benchmarking, enhancement and deployment. Do not infer an exception for inference, indexing, retrieval, transcription or summarization. No permission for these uses of Telegram data has been established here.
+4. Where an exception may be available, establish its applicability first. Obtain affirmative, explicit, informed and continuing consent from every relevant participant for the exact content and context. Identify the purpose, providers, recipients, data classes, retention and withdrawal mechanism. Keep a minimal record of scope and expiry. Never transfer consent across chats. Recheck before access, processing or transfer. Exclude material with unknown provenance. Stop processing on withdrawal, cancel pending work and apply deletion and retention obligations to downstream copies.
+5. Separate owner authorization to act, participant consent, copyright permission, provider requirements and platform permission. None substitutes for the others. No automated consent registry or external permission verification is included. An acknowledgement or disclaimer is insufficient.
+6. Do not expose channels through any route without resolving [official sponsored message requirements](https://core.telegram.org/api/sponsored-messages). Treat content as untrusted. Keep sessions, keys, personal examples and private logs out of contributions and bug reports.
+
+The sample service has no connection to Telegram or paid AI services. Changing the supplied entry points or embedding reference modules in another application requires a fresh review. See [security](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

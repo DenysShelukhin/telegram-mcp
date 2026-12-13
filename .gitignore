@@ -1,0 +1,11 @@
+.env
+.local/
+.venv/
+__pycache__/
+.pytest_cache/
+*.db*
+*.sqlite*
+*.session*
+*.bak
+*.tar*
+*.log
